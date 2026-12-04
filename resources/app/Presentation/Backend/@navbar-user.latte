@@ -1,0 +1,42 @@
+{* @navbar-user of drago-ui with the signed-in user (CurrentUser of project-user), the account (project-account)
+   and the sign out (project-auth); the administration of the preset is open to signed-in users only *}
+{varType App\Core\Security\CurrentUser $user}
+{var string $name = $user->getUserIdentity()->username}
+<div class="dropdown ms-1">
+	<button type="button" class="navbar-user" aria-expanded="false" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+		<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
+		<span class="d-none d-lg-block">
+			<span class="navbar-user-name">{$name}</span>
+			<span class="navbar-user-role">
+				{foreach $user->getRoles() as $role}
+					{$role|translate|firstUpper}{sep}, {/sep}
+				{/foreach}
+			</span>
+		</span>
+	</button>
+
+	<ul class="dropdown-menu dropdown-menu-end">
+		<li>
+			<a n:href=":Account:" class="dropdown-item">
+				<i class="bi bi-person me-2" aria-hidden="true"></i>{='Account'|translate}
+			</a>
+		</li>
+		<li><hr class="dropdown-divider"></li>
+		<li class="dropdown-theme">
+			<span class="dropdown-theme-label">{='Theme'|translate}</span>
+			<div class="btn-group btn-group-segmented" role="group" aria-label="{='Theme'|translate}">
+				{var $themes = ['light' => 'bi-sun', 'dark' => 'bi-moon', 'auto' => 'bi-display']}
+				<button n:foreach="$themes as $theme => $icon" type="button" class="btn btn-sm" data-theme-value="{$theme}">
+					<i class="{['bi', $icon]}" aria-hidden="true"></i>
+					{$theme|firstUpper|translate}
+				</button>
+			</div>
+		</li>
+		<li><hr class="dropdown-divider"></li>
+		<li>
+			<a n:href=":Sign:out" class="dropdown-item">
+				<i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>{='Sign out'|translate}
+			</a>
+		</li>
+	</ul>
+</div>

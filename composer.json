@@ -5,11 +5,17 @@
 	"license": "MIT",
 	"require": {
 		"php": ">=8.3 <9",
+		"drago-ex/translator": "^5.0",
+		"drago-ex/application": "^6.0",
+		"drago-ex/permission": "^2.0",
 		"drago-ex/project-docker": "^1.0",
 		"drago-ex/project-docker-db": "^1.1",
 		"drago-ex/project-front": "^3.0",
 		"drago-ex/project-backend": "^1.0",
-		"drago-ex/project-backend-ui": "^1.0",
+		"drago-ex/drago-ui": "^1.0",
+		"drago-ex/project-user": "^1.0",
+		"drago-ex/project-auth": "^2.0",
+		"drago-ex/project-account": "^2.0",
 		"drago-ex/project-front-ui": "^1.0",
 		"drago-ex/project-settings": "^2.0",
 		"drago-ex/project-blog": "^2.0",
@@ -23,6 +29,7 @@
 				"replace-once": true,
 				"replace-priority": 300,
 				"replace": {
+					"resources/app": "app",
 					"resources/assets": "assets"
 				}
 			}

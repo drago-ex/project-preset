@@ -1,16 +1,28 @@
 @import 'core/base';
-@import 'core/admin-theme';
-@import 'naja/spinner';
-@import 'naja/gallery';
-@import 'naja/permission-toggle';
-@import 'drago-form/styles/tom-select';
+
+// admin.scss of drago-ui with the modules of all packages of the preset, in the order of compostrap, the layout last
+@import 'compostrap/src/scss/tooltip';
+@import 'compostrap/src/scss/elements';
 @import 'compostrap/src/scss/datagrid';
 @import 'compostrap/src/scss/selection';
+@import 'compostrap/src/scss/sortable';
 @import 'compostrap/src/scss/datepicker';
-@import 'compostrap/src/scss/dropzone';
 @import 'compostrap/src/scss/chart';
-@import 'core/admin-layout';
+@import 'compostrap/src/scss/dropzone';
+@import 'compostrap/src/scss/empty';
+@import 'compostrap/src/scss/spinner';
+@import 'compostrap/src/scss/sidebar';
+@import 'compostrap/src/scss/sidebar-menu';
+@import 'compostrap/src/scss/dashboard';
 
-//
-// admin style
-//
+// the field tom-select of the form widget
+@import 'drago-ui/tom-select.scss';
+
+// the tiles and the preview of the gallery (project-gallery), the switch of a privilege (project-permission)
+@import 'naja/gallery';
+@import 'naja/permission-toggle';
+
+// without Perfect Scrollbar the menu scrolls natively instead of being cut off
+.sidebar .scrollbar {
+	overflow-y: auto;
+}

@@ -1,0 +1,13 @@
+# The menu editor of drago-ui for administrators only (permission allows them everything).
+# Installed over the open acl.neon of drago-ui, which lets a project without users click through it.
+parameters:
+	# labels for drago-ex/project-permission
+	permissionLabels:
+		Backend:Menu:
+			default: Menu
+			save: Save the order of the menu
+
+
+security:
+	resources:
+		Backend:Menu:
