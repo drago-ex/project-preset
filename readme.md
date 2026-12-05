@@ -46,8 +46,9 @@ the name of the website, the website its description.
 ## User menu
 
 The user menu in the navbar of the administration (`Backend/@navbar-user.latte` of Drago UI) is replaced once with
-one for the signed-in user: the name of the account, the roles, a link to the account, the theme switch and the
-sign out.
+one for the signed-in user: the name of the account, the roles (custom roles of
+[Permission](https://github.com/drago-ex/project-permission) by their title), a link to the account, the theme switch
+and the sign out.
 
 ## Permissions
 

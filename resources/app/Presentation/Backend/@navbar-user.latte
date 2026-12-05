@@ -1,6 +1,7 @@
 {* @navbar-user of drago-ui with the signed-in user (CurrentUser of project-user), the account (project-account)
    and the sign out (project-auth); the administration of the preset is open to signed-in users only *}
 {varType App\Core\Security\CurrentUser $user}
+{varType array<string, string> $roleTitles}
 {var string $name = $user->getUserIdentity()->username}
 <div class="dropdown ms-1">
 	<button type="button" class="navbar-user" aria-expanded="false" data-bs-toggle="dropdown" data-bs-auto-close="outside">
@@ -9,7 +10,8 @@
 			<span class="navbar-user-name">{$name}</span>
 			<span class="navbar-user-role">
 				{foreach $user->getRoles() as $role}
-					{$role|translate|firstUpper}{sep}, {/sep}
+					{* a custom role by its title (data, not translated), a base role of the ACL translated *}
+					{($roleTitles[$role] ?? ($role|translate))|firstUpper}{sep}, {/sep}
 				{/foreach}
 			</span>
 		</span>

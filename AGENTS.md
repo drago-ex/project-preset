@@ -17,11 +17,14 @@ complete website with administration, used by netis `create-netis`. The workspac
 - `resources/app/Presentation/Backend/@navbar-user.latte` replaces the placeholder of drago-ui ("Guest", sign out
   `#`) with the signed-in user: `getUserIdentity()->username` of `CurrentUser` (project-user, the `user` service), the
   link `:Account:` (project-account) and `:Sign:out` (project-auth, a confirmation page); the preset requires these
-  three because its template uses them. The rest (roles, theme switch) is the
-  markup of drago-ui; when that file changes, follow it here.
+  three because its template uses them. The roles show a custom role by its title (`$roleTitles`, set by
+  `BasePresenter` for a signed-in user on `Backend:` pages from `RolesRepository::getTitles()` of project-permission;
+  data, not translated) and a base role translated (`guest`, `user`, `admin` in `cs.neon` of drago-ui). The rest
+  (theme switch) is the markup of drago-ui; when that file changes, follow it here.
 - `resources/app/Presentation/BasePresenter.php` and `BaseTemplate.php` are those of project-front-ui with the
   settings wired in (`use SettingsRequire`, `public Settings $settings`), because the brand of every layout and the
-  meta description of the website read `$settings`. Installed by the same `replace` (priority 300 wins over
+  meta description of the website read `$settings`, and with the titles of the custom roles for the user menu
+  (`$roleTitles`, see above). Installed by the same `replace` (priority 300 wins over
   project-front-ui 200); project-front-ui does not know the trait. When the two files of project-front-ui change,
   follow them here.
 - Nothing else: no other PHP code, no `package.json` (npm dependencies come with the packages through `npm-loader.js`

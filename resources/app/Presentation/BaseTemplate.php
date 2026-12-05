@@ -16,4 +16,7 @@ abstract class BaseTemplate extends ExtraTemplate
 
 	/** @var array<int|string, string> static pages of the front menu, slug => title (an all-digit slug is an int key) */
 	public array $menuPages = [];
+
+	/** @var array<string, string> titles of the custom roles by name (project-permission), for the user menu */
+	public array $roleTitles = [];
 }
