@@ -21,8 +21,3 @@
 // the tiles and the preview of the gallery (project-gallery), the switch of a privilege (project-permission)
 @import 'naja/gallery';
 @import 'naja/permission-toggle';
-
-// without Perfect Scrollbar the menu scrolls natively instead of being cut off
-.sidebar .scrollbar {
-	overflow-y: auto;
-}
